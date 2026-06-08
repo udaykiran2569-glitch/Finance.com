@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance.com - Personal Finance Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">💰 Finance.com</h1>
+                <p class="tagline">Manage Your Money Wisely</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-tab="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-tab="transactions">Transactions</a></li>
+                <li><a href="#" class="nav-link" data-tab="budget">Budget</a></li>
+                <li><a href="#" class="nav-link" data-tab="reports">Reports</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <h3>Total Balance</h3>
+                            <span class="icon">💳</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="amount" id="totalBalance">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <h3>Total Income</h3>
+                            <span class="icon">📈</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="amount income" id="totalIncome">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <h3>Total Expenses</h3>
+                            <span class="icon">📉</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="amount expense" id="totalExpenses">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <h3>This Month</h3>
+                            <span class="icon">📅</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="amount" id="thisMonth">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <h3>Recent Transactions</h3>
+                    <div id="recentList" class="transaction-list">
+                        <p class="empty-state">No transactions yet. Add one to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Tab -->
+            <section id="transactions" class="tab-content">
+                <h2>Manage Transactions</h2>
+                
+                <div class="form-section">
+                    <h3>Add New Transaction</h3>
+                    <form id="transactionForm" class="transaction-form">
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input type="text" id="description" placeholder="e.g., Grocery Shopping" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="type">Type</label>
+                                <select id="type" required>
+                                    <option value="expense">Expense</option>
+                                    <option value="income">Income</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="food">🍔 Food & Dining</option>
+                                    <option value="transport">🚗 Transportation</option>
+                                    <option value="utilities">⚡ Utilities</option>
+                                    <option value="entertainment">🎮 Entertainment</option>
+                                    <option value="shopping">🛍️ Shopping</option>
+                                    <option value="health">🏥 Health & Medical</option>
+                                    <option value="education">📚 Education</option>
+                                    <option value="salary">💼 Salary</option>
+                                    <option value="freelance">👨‍💻 Freelance</option>
+                                    <option value="investment">📊 Investment</option>
+                                    <option value="other">📌 Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="transactions-list-section">
+                    <h3>All Transactions</h3>
+                    <div class="filter-controls">
+                        <input type="text" id="searchInput" placeholder="Search transactions..." class="search-input">
+                        <select id="filterType" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div id="transactionsList" class="transaction-list">
+                        <p class="empty-state">No transactions yet. Add one above!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Tab -->
+            <section id="budget" class="tab-content">
+                <h2>Budget Management</h2>
+                
+                <div class="form-section">
+                    <h3>Set Budget Limit</h3>
+                    <form id="budgetForm" class="budget-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budgetCategory">Category</label>
+                                <select id="budgetCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="food">🍔 Food & Dining</option>
+                                    <option value="transport">🚗 Transportation</option>
+                                    <option value="utilities">⚡ Utilities</option>
+                                    <option value="entertainment">🎮 Entertainment</option>
+                                    <option value="shopping">🛍️ Shopping</option>
+                                    <option value="health">🏥 Health & Medical</option>
+                                    <option value="education">📚 Education</option>
+                                    <option value="other">📌 Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="budgetAmount">Monthly Budget</label>
+                                <input type="number" id="budgetAmount" placeholder="0.00" step="0.01" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Set Budget</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="budget-list-section">
+                    <h3>Budget Status</h3>
+                    <div id="budgetList" class="budget-grid">
+                        <p class="empty-state">No budgets set yet. Set one above!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <h2>Financial Reports</h2>
+                
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Monthly Breakdown</h3>
+                        <div id="categoryReport" class="category-breakdown">
+                            <p class="empty-state">No data to display</p>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3>Income vs Expenses</h3>
+                        <div class="chart-container">
+                            <div class="simple-chart">
+                                <div class="chart-bar income-bar">
+                                    <span class="bar-label">Income</span>
+                                    <div class="bar" id="incomeBar" style="width: 0%"></div>
+                                </div>
+                                <div class="chart-bar expense-bar">
+                                    <span class="bar-label">Expenses</span>
+                                    <div class="bar" id="expenseBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>Top Spending Categories</h3>
+                    <div id="topCategories" class="top-categories">
+                        <p class="empty-state">No data to display</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Finance.com - All Rights Reserved | Manage Your Money Wisely</p>
+        </footer>
+    </div>
+
+    <script src="js/transactions.js"></script>
+    <script src="js/budget.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
