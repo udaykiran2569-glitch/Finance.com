@@ -1,0 +1,38 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: leafcloud-deploy-finance-com, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: leafcloud-site
+          path: "."
+          if-no-files-found: error
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { id-token: write }
+    steps:
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: leafcloud-site
+          path: site
+      - name: Configure built site
+        run: |
+          printf '%s\n' 'site = "finance-com"' 'dir = "site"' > leaf.toml
+      - name: Install leaf (checked installer)
+        run: |
+          curl -fsSL -o leaf-install.sh https://leafcloud.in/install.sh
+          echo '3dd535041d7d5cd8cc6ad70d303d34173609ac7a2574e8fa55a317f3788e9650  leaf-install.sh' | sha256sum -c -
+          sh leaf-install.sh
+      - run: leaf deploy --name finance-com --yes --no-build
